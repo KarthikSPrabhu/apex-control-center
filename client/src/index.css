@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium space dark theme variables */
+    --background: hsl(240 15% 4.8%);
+    --foreground: hsl(210 20% 98%);
+
+    --card: hsl(240 12% 8%);
+    --card-foreground: hsl(210 20% 98%);
+
+    --popover: hsl(240 12% 6.5%);
+    --popover-foreground: hsl(210 20% 98%);
+
+    --primary: hsl(250 89% 68%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(240 8% 13.5%);
+    --secondary-foreground: hsl(210 20% 98%);
+
+    --muted: hsl(240 8% 13.5%);
+    --muted-foreground: hsl(240 5% 65%);
+
+    --accent: hsl(240 8% 16%);
+    --accent-foreground: hsl(210 20% 98%);
+
+    --destructive: hsl(346 84% 61%);
+    --destructive-foreground: hsl(0 0% 98%);
+
+    --border: hsl(240 9% 14%);
+    --input: hsl(240 9% 14%);
+    --ring: hsl(250 89% 68%);
+
+    --radius: 0.85rem;
+  }
+
+  .light {
+    --background: hsl(210 20% 98%);
+    --foreground: hsl(240 15% 4.8%);
+
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(240 15% 4.8%);
+
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(240 15% 4.8%);
+
+    --primary: hsl(250 89% 55%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    --secondary: hsl(240 6% 93%);
+    --secondary-foreground: hsl(240 15% 4.8%);
+
+    --muted: hsl(240 6% 93%);
+    --muted-foreground: hsl(240 4% 45%);
+
+    --accent: hsl(240 6% 90%);
+    --accent-foreground: hsl(240 15% 4.8%);
+
+    --destructive: hsl(346 84% 61%);
+    --destructive-foreground: hsl(0 0% 98%);
+
+    --border: hsl(240 6% 88%);
+    --input: hsl(240 6% 88%);
+    --ring: hsl(250 89% 55%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    font-family:
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    @apply tracking-tight;
+  }
+
+  /* Custom premium scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.4;
+  }
+}
+
+@keyframes crt-flicker {
+  0% {
+    opacity: 0.985;
+  }
+  50% {
+    opacity: 0.992;
+  }
+  100% {
+    opacity: 0.987;
+  }
+}
+
+@keyframes scanline-anim {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.4));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.8));
+  }
+}
+
+/* Custom premium styles */
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400;
+}
+
+.text-gradient-cyan {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-teal-400 to-indigo-400;
+}
+
+.glass-panel {
+  background: rgba(14, 14, 20, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-card {
+  position: relative;
+  background: rgba(18, 18, 24, 0.45);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.04);
+}
+
+.glow-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* CRT Emulation Shell */
+.crt-monitor {
+  position: relative;
+  animation: crt-flicker 0.15s infinite;
+  background: radial-gradient(circle, rgba(16, 20, 16, 0.95) 0%, rgba(10, 12, 10, 0.98) 100%);
+  text-shadow: 0 0 2px rgba(52, 211, 153, 0.5);
+}
+
+.crt-monitor::after {
+  content: ' ';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size:
+    100% 4px,
+    6px 100%;
+  pointer-events: none;
+}
+
+.crt-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(52, 211, 153, 0) 0%,
+    rgba(52, 211, 153, 0.04) 10%,
+    rgba(52, 211, 153, 0) 20%
+  );
+  animation: scanline-anim 8s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Dot Mesh Grid Pattern */
+.dot-mesh-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.015) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+.light .dot-mesh-bg,
+.light.dot-mesh-bg {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1.2px, transparent 1.2px);
+}

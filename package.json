@@ -1,0 +1,35 @@
+{
+  "name": "apex-control-center",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central web dashboard for monitoring and managing the Apex Smart Home Server",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build:shared": "npm run build -w shared",
+    "build:server": "npm run build -w server",
+    "build:client": "npm run build -w client",
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "lint": "eslint \"**/*.{ts,tsx}\" --max-warnings 0 --no-error-on-unmatched-pattern",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,yml,css}\""
+  },
+  "keywords": [
+    "smart-home",
+    "dashboard",
+    "monitoring",
+    "docker",
+    "server-management"
+  ],
+  "author": "Apex Control Center Contributors",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^9.1.1",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  }
+}
